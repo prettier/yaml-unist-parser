@@ -53,11 +53,15 @@ test("parseWithErrors passes options through", () => {
   );
 });
 
-test.each(["a: [1, 2\nb: 3\n", "a: 1\n---\nb: [\n"])(
-  "parseWithErrors returns errors when the tree may not be built: %j",
-  text => {
-    const { errors } = parseWithErrors(text);
-    expect(errors.length).toBeGreaterThan(0);
+test.each([
+  { text: "a: [1, 2\nb: 3\n", documents: 1 },
+  { text: "a: 1\n---\nb: [\n", documents: 2 },
+])(
+  "parseWithErrors recovers unclosed flow collections: $text",
+  ({ text, documents }) => {
+    const { root, errors } = parseWithErrors(text);
+    expect(errors.map(error => error.code)).toEqual(["BAD_INDENT"]);
+    expect(root?.children).toHaveLength(documents);
     expect(() => parse(text)).toThrowError(YAMLSyntaxError);
   },
 );
