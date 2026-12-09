@@ -32,6 +32,16 @@ const ast = parse(`
 `);
 ```
 
+`parse` throws a `YAMLSyntaxError` for the first error. To get every error and warning together with the tree `yaml` recovered, use `parseWithErrors`, which takes the same options and does not throw on YAML errors:
+
+```ts
+import { parseWithErrors } from "yaml-unist-parser";
+
+const { root, errors, warnings } = parseWithErrors("a: 1\na: 2\n");
+// errors: [YAMLSyntaxError { code: 'DUPLICATE_KEY', position: {...} }]
+// root: {type: 'root',...}, or undefined when the tree cannot be built
+```
+
 ## Options
 
 ### `uniqueKeys`
