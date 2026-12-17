@@ -23,6 +23,7 @@ jobs:
           - "macos-latest"
           - "windows-latest"
         node:
+          - "27"
           - "26"
           - "24"
           - "22"
@@ -37,6 +38,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
+          allow-alpha: true
 
       - name: Install Dependencies
         run: yarn --immutable
@@ -45,7 +47,6 @@ jobs:
         run: yarn test
 
       - uses: codecov/codecov-action@v7
-        if: ${{ matrix.node != '18' }}
         with:
           fail_ci_if_error: true
           disable_search: true
