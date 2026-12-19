@@ -1,7 +1,15 @@
 import type * as YAML from "yaml";
+import type { YAMLSyntaxError } from "./yaml-syntax-error.ts";
 
 export interface ParseOptions {
   uniqueKeys?: boolean;
+}
+
+export interface ParseResult {
+  /** The recovered tree, or `undefined` when it cannot be built from input with errors. */
+  root: Root | undefined;
+  errors: YAMLSyntaxError[];
+  warnings: YAMLSyntaxError[];
 }
 
 export interface Node {

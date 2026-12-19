@@ -97,15 +97,13 @@ export function transformFlowSeq(
     throw new Error(`Unexpected token type in flow seq end: ${token.type}`);
   }
 
-  // istanbul ignore if -- @preserve
-  if (!flowSeqEndToken) {
-    throw new Error("Expected flow-seq-end token");
-  }
-
   return createFlowSequence(
     context.transformRange([
       srcToken.start.offset,
-      flowSeqEndToken.offset + flowSeqEndToken.source.length,
+      // An unclosed flow sequence ends where `yaml` recovered it.
+      flowSeqEndToken
+        ? flowSeqEndToken.offset + flowSeqEndToken.source.length
+        : flowSeq.range[1],
     ]),
     context.transformContentProperties(flowSeq, props.tokens),
     flowSequenceItems,

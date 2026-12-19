@@ -57,15 +57,13 @@ export function transformFlowMap(
     throw new Error(`Unexpected token type in flow map end: ${token.type}`);
   }
 
-  // istanbul ignore if -- @preserve
-  if (!flowMapEndToken) {
-    throw new Error("Expected flow-map-end token");
-  }
-
   return createFlowMapping(
     context.transformRange([
       srcToken.start.offset,
-      flowMapEndToken.offset + flowMapEndToken.source.length,
+      // An unclosed flow mapping ends where `yaml` recovered it.
+      flowMapEndToken
+        ? flowMapEndToken.offset + flowMapEndToken.source.length
+        : flowMap.range[1],
     ]),
     context.transformContentProperties(flowMap, props.tokens),
     flowMappingItems,
