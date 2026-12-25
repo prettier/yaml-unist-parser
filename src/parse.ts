@@ -36,24 +36,32 @@ export function parse(text: string, options?: ParseOptions): Root {
     parsedDocuments.push(parsedDocument);
   }
 
-  const documents = transformDocuments(parsedDocuments, cstTokens, context);
-  const comments = context.comments.sort(
-    (commentA, commentB) =>
-      commentA.position.start.offset - commentB.position.end.offset,
-  );
+  const position = context.transformRange([0, text.length]);
 
-  const root = createRoot(
-    context.transformRange([0, text.length]),
-    documents,
-    comments,
-  );
+  try {
+    const documents = transformDocuments(parsedDocuments, cstTokens, context);
+    const comments = context.comments.sort(
+      (commentA, commentB) =>
+        commentA.position.start.offset - commentB.position.end.offset,
+    );
 
-  attachComments(root);
-  updatePositions(root);
+    const root = createRoot(position, documents, comments);
 
-  if (!throwOnParseErrors) {
-    root.errors = errors;
+    attachComments(root);
+    updatePositions(root);
+
+    if (!throwOnParseErrors) {
+      root.errors = errors;
+    }
+
+    return root;
+  } catch (error) {
+    // The transforms only support valid documents, so they may throw on input
+    // with errors. Input without errors that throws is a bug in this package.
+    if (errors.length === 0) {
+      throw error;
+    }
+
+    return { ...createRoot(position, [], []), errors };
   }
-
-  return root;
 }

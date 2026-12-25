@@ -54,7 +54,7 @@ parse("a: 1\na: 2", { uniqueKeys: false });
 type `boolean`\
 default: `true`
 
-Whether the first YAML error is thrown. When `false`, every error is collected in `root.errors` as a `YAMLSyntaxError` with its `code` and `position`.
+Whether the first YAML error is thrown. When `false`, every error is collected in `root.errors` as a `YAMLSyntaxError` with its `code` and `position`. If the tree cannot be built from input with errors, `root.children` and `root.comments` are empty.
 
 ```js
 parse("a: 1\na: 2", { throwOnParseErrors: false });

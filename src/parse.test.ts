@@ -38,3 +38,17 @@ test("throwOnParseErrors: false builds the same tree as parse for valid input", 
     errors: [],
   });
 });
+
+test("throwOnParseErrors: false returns errors without documents when the tree cannot be built", () => {
+  const text = "a: 1 # one\n---\nb: [\n";
+  const root = parse(text, { throwOnParseErrors: false });
+
+  expect(summarize(root.errors)).toEqual([
+    { code: "BAD_INDENT", start: [4, 1, 20], end: [4, 2, 21] },
+  ]);
+  expect(root.children).toEqual([]);
+  expect(root.comments).toEqual([]);
+  expect(root.position.end.offset).toBe(text.length);
+
+  expect(() => parse(text)).toThrowError(YAMLSyntaxError);
+});
