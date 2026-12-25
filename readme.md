@@ -49,6 +49,18 @@ parse("a: 1\na: 2", { uniqueKeys: false });
 // {type: 'root',...}
 ```
 
+### `throwOnParseErrors`
+
+type `boolean`\
+default: `true`
+
+Whether the first YAML error is thrown. When `false`, every error is collected in `root.errors` as a `YAMLSyntaxError` with its `code` and `position`.
+
+```js
+parse("a: 1\na: 2", { throwOnParseErrors: false });
+// {type: 'root', children: [...], errors: [YAMLSyntaxError {code: 'DUPLICATE_KEY',...}],...}
+```
+
 ## Development
 
 ```sh

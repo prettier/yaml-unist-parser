@@ -21,11 +21,16 @@ export function parse(text: string, options?: ParseOptions): Root {
   });
   const parsedDocuments: YAML.Document.Parsed[] = [];
   const cstTokens = [...parser.parse(text)];
+  const throwOnParseErrors = options?.throwOnParseErrors ?? true;
+  const errors: YAMLSyntaxError[] = [];
 
   for (const parsedDocument of composer.compose(cstTokens, true, text.length)) {
-    const { errors } = parsedDocument;
-    if (errors.length > 0) {
-      throw new YAMLSyntaxError(context, errors[0]);
+    for (const error of parsedDocument.errors) {
+      const syntaxError = new YAMLSyntaxError(context, error);
+      if (throwOnParseErrors) {
+        throw syntaxError;
+      }
+      errors.push(syntaxError);
     }
 
     parsedDocuments.push(parsedDocument);
@@ -45,6 +50,10 @@ export function parse(text: string, options?: ParseOptions): Root {
 
   attachComments(root);
   updatePositions(root);
+
+  if (!throwOnParseErrors) {
+    root.errors = errors;
+  }
 
   return root;
 }
