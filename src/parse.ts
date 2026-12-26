@@ -36,7 +36,6 @@ export function parse(text: string, options?: ParseOptions): Root {
     parsedDocuments.push(parsedDocument);
   }
 
-  const position = context.transformRange([0, text.length]);
   const execute = throwOnParseErrors
     ? <T extends () => any>(function_: T) => function_()
     : <T extends () => any>(function_: T, onError?: T) => {
@@ -55,7 +54,12 @@ export function parse(text: string, options?: ParseOptions): Root {
     (commentA, commentB) =>
       commentA.position.start.offset - commentB.position.end.offset,
   );
-  const root = createRoot(position, documents, comments, errors);
+  const root = createRoot(
+    context.transformRange([0, text.length]),
+    documents,
+    comments,
+    errors,
+  );
   execute(() => attachComments(root));
   execute(() => updatePositions(root));
 
