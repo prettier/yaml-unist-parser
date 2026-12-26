@@ -43,7 +43,7 @@ test("throwOnParseErrors: false returns errors without documents when the tree c
     { code: "BAD_INDENT", start: [4, 1, 20], end: [4, 2, 21] },
   ]);
   expect(root.children).toEqual([]);
-  expect(root.comments).toEqual([]);
+  expect(root.comments.length).toBe(1);
   expect(root.position.end.offset).toBe(text.length);
 
   expect(() => parse(text)).toThrowError(YAMLSyntaxError);

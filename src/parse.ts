@@ -37,27 +37,27 @@ export function parse(text: string, options?: ParseOptions): Root {
   }
 
   const position = context.transformRange([0, text.length]);
+  const execute = throwOnParseErrors
+    ? <T extends () => any>(function_: T) => function_()
+    : <T extends () => any>(function_: T, onError?: T) => {
+        try {
+          return function_();
+        } catch {
+          return onError?.();
+        }
+      };
 
-  try {
-    const documents = transformDocuments(parsedDocuments, cstTokens, context);
-    const comments = context.comments.sort(
-      (commentA, commentB) =>
-        commentA.position.start.offset - commentB.position.end.offset,
-    );
+  const documents = execute(
+    () => transformDocuments(parsedDocuments, cstTokens, context),
+    () => [],
+  );
+  const comments = context.comments.sort(
+    (commentA, commentB) =>
+      commentA.position.start.offset - commentB.position.end.offset,
+  );
+  const root = createRoot(position, documents, comments, errors);
+  execute(() => attachComments(root));
+  execute(() => updatePositions(root));
 
-    const root = createRoot(position, documents, comments, errors);
-
-    attachComments(root);
-    updatePositions(root);
-
-    return root;
-  } catch (error) {
-    // The transforms only support valid documents, so they may throw on input
-    // with errors. Input without errors that throws is a bug in this package.
-    if (errors.length === 0) {
-      throw error;
-    }
-
-    return createRoot(position, [], [], errors);
-  }
+  return root;
 }
