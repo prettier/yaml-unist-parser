@@ -81,6 +81,7 @@ to a line feed, or 	 	non-content",
       },
     ],
     "comments": [],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

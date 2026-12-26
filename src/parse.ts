@@ -45,14 +45,10 @@ export function parse(text: string, options?: ParseOptions): Root {
         commentA.position.start.offset - commentB.position.end.offset,
     );
 
-    const root = createRoot(position, documents, comments);
+    const root = createRoot(position, documents, comments, errors);
 
     attachComments(root);
     updatePositions(root);
-
-    if (!throwOnParseErrors) {
-      root.errors = errors;
-    }
 
     return root;
   } catch (error) {
@@ -62,6 +58,6 @@ export function parse(text: string, options?: ParseOptions): Root {
       throw error;
     }
 
-    return { ...createRoot(position, [], []), errors };
+    return createRoot(position, [], [], errors);
   }
 }

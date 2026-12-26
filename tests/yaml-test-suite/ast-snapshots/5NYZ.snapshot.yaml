@@ -211,6 +211,7 @@
         "value": " Comment",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

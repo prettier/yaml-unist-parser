@@ -2,6 +2,7 @@
   "ast": {
     "children": [],
     "comments": [],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

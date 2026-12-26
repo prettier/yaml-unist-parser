@@ -742,6 +742,7 @@
         "value": " each mapping having one key",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

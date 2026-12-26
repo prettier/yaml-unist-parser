@@ -32,11 +32,7 @@ test("throwOnParseErrors: false collects every error from every document with th
 test("throwOnParseErrors: false builds the same tree as parse for valid input", () => {
   const text = "# comment\na: [1, 2] # trailing\n---\n- b\n";
   const root = parse(text);
-  expect(root).not.toHaveProperty("errors");
-  expect(parse(text, { throwOnParseErrors: false })).toEqual({
-    ...root,
-    errors: [],
-  });
+  expect(parse(text, { throwOnParseErrors: false })).toEqual(root);
 });
 
 test("throwOnParseErrors: false returns errors without documents when the tree cannot be built", () => {

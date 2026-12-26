@@ -407,6 +407,7 @@
         "value": " Both empty",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

@@ -673,6 +673,7 @@
         "value": " Average",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

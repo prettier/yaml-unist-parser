@@ -200,6 +200,7 @@ function stringifyNode(
         case "indicatorComment":
         case "anchor":
         case "tag":
+        case "errors":
           return false;
         default:
           return true;

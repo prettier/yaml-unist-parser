@@ -355,6 +355,7 @@
         "value": " Block collection",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

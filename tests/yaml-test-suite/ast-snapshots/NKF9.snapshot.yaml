@@ -844,6 +844,7 @@
         "value": " empty key and value",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

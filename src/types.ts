@@ -115,8 +115,7 @@ export interface Root extends Parent {
   type: "root";
   children: Document[];
   comments: Comment[];
-  /** Every YAML error, set only when parsing with `throwOnParseErrors: false`. */
-  errors?: YAMLSyntaxError[];
+  errors: YAMLSyntaxError[];
 }
 
 export interface Document extends Parent, TrailingCommentAttachable {
