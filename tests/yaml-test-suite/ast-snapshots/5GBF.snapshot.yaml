@@ -282,6 +282,7 @@ as a line feed",
       },
     ],
     "comments": [],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

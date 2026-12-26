@@ -424,6 +424,7 @@
         "value": " associated with a null value",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

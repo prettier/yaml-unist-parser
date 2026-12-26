@@ -586,6 +586,7 @@
         "value": " Inside flow collection:",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

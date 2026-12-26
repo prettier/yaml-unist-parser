@@ -524,6 +524,7 @@
         "value": " Subsequent occurrence",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

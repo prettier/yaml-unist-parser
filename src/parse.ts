@@ -21,30 +21,46 @@ export function parse(text: string, options?: ParseOptions): Root {
   });
   const parsedDocuments: YAML.Document.Parsed[] = [];
   const cstTokens = [...parser.parse(text)];
+  const throwOnParseErrors = options?.throwOnParseErrors ?? true;
+  const errors: YAMLSyntaxError[] = [];
 
   for (const parsedDocument of composer.compose(cstTokens, true, text.length)) {
-    const { errors } = parsedDocument;
-    if (errors.length > 0) {
-      throw new YAMLSyntaxError(context, errors[0]);
+    for (const error of parsedDocument.errors) {
+      const syntaxError = new YAMLSyntaxError(context, error);
+      if (throwOnParseErrors) {
+        throw syntaxError;
+      }
+      errors.push(syntaxError);
     }
 
     parsedDocuments.push(parsedDocument);
   }
 
-  const documents = transformDocuments(parsedDocuments, cstTokens, context);
+  const execute = throwOnParseErrors
+    ? <T>(function_: () => T) => function_()
+    : <T>(function_: () => T) => {
+        try {
+          return function_();
+        } catch {
+          // No op
+        }
+      };
+
+  const documents =
+    execute(() => transformDocuments(parsedDocuments, cstTokens, context)) ??
+    [];
   const comments = context.comments.sort(
     (commentA, commentB) =>
       commentA.position.start.offset - commentB.position.end.offset,
   );
-
   const root = createRoot(
     context.transformRange([0, text.length]),
     documents,
     comments,
+    errors,
   );
-
-  attachComments(root);
-  updatePositions(root);
+  execute(() => attachComments(root));
+  execute(() => updatePositions(root));
 
   return root;
 }

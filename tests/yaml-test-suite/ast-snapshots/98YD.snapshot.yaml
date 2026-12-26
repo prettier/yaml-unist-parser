@@ -92,6 +92,7 @@
         "value": " Comment only.",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

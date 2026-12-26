@@ -296,6 +296,7 @@
         "value": " Color here",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

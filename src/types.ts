@@ -1,7 +1,14 @@
 import type * as YAML from "yaml";
+import type { YAMLSyntaxError } from "./yaml-syntax-error.ts";
 
 export interface ParseOptions {
   uniqueKeys?: boolean;
+  /**
+   * Throw the first YAML error. When `false`, every error is collected in
+   * `root.errors` instead, and `root.children` is empty if the tree cannot be
+   * built from the input.
+   */
+  throwOnParseErrors?: boolean;
 }
 
 export interface Node {
@@ -108,6 +115,7 @@ export interface Root extends Parent {
   type: "root";
   children: Document[];
   comments: Comment[];
+  errors: YAMLSyntaxError[];
 }
 
 export interface Document extends Parent, TrailingCommentAttachable {

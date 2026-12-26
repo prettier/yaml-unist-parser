@@ -279,6 +279,7 @@ bar:baz	x \$%^&*()x",
       },
     ],
     "comments": [],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

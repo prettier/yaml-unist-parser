@@ -167,6 +167,7 @@
         "value": " with a warning",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

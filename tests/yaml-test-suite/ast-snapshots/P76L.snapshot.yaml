@@ -150,6 +150,7 @@
         "value": " Interval, not integer",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

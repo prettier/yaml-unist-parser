@@ -244,6 +244,7 @@
         "value": " lines",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,

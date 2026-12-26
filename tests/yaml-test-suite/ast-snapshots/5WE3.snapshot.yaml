@@ -436,6 +436,7 @@
         "value": " block value",
       },
     ],
+    "errors": [],
     "position": {
       "end": {
         "column": 1,
