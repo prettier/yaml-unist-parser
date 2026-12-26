@@ -37,19 +37,18 @@ export function parse(text: string, options?: ParseOptions): Root {
   }
 
   const execute = throwOnParseErrors
-    ? <T extends () => any>(function_: T) => function_()
-    : <T extends () => any>(function_: T, onError?: T) => {
+    ? <T>(function_: () => T) => function_()
+    : <T>(function_: () => T) => {
         try {
           return function_();
         } catch {
-          return onError?.();
+          // No op
         }
       };
 
-  const documents = execute(
-    () => transformDocuments(parsedDocuments, cstTokens, context),
-    () => [],
-  );
+  const documents =
+    execute(() => transformDocuments(parsedDocuments, cstTokens, context)) ??
+    [];
   const comments = context.comments.sort(
     (commentA, commentB) =>
       commentA.position.start.offset - commentB.position.end.offset,
